@@ -146,14 +146,6 @@ trap 'rm -rf "$workdir"' EXIT
 openssl rand -base64 48 | tr -d '\n' | awk '{print "REGISTRY_HTTP_SECRET="$0}' >"$workdir/docker-registry.env"
 set_from_file /docker-registry "$workdir/docker-registry.env"
 
-select_keys /data/homelab/lab/legacy-secrets/nexus-admin.env \
-  ADMIN_PASSWORD \
-  RESEND_API_KEY \
-  S3_ACCESS_KEY_ID \
-  S3_SECRET_ACCESS_KEY \
-  SUPABASE_SECRET_KEY >"$workdir/nexus-admin.env"
-set_from_file /nexus-admin "$workdir/nexus-admin.env"
-
 select_keys /data/homelab/lab/legacy-secrets/rsshub.env \
   TWITTER_AUTH_TOKEN >"$workdir/rsshub.env"
 set_from_file /rsshub "$workdir/rsshub.env"
@@ -162,4 +154,4 @@ select_keys /data/homelab/lab/legacy-secrets/system-monitoring.env \
   MIHOMO_API_TOKEN >"$workdir/system-monitoring.env"
 set_from_file /system-monitoring "$workdir/system-monitoring.env"
 
-echo "Legacy secrets imported to Infisical paths: /docker-registry, /nexus-admin, /rsshub, /system-monitoring" >&2
+echo "Legacy secrets imported to Infisical paths: /docker-registry, /rsshub, /system-monitoring" >&2

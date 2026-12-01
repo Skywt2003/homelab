@@ -38,7 +38,6 @@ done
 services=(
   android-scrcpy
   docker-registry
-  nexus-admin
   radicale
   radicale-todo
   rsshub

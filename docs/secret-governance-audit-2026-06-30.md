@@ -7,7 +7,6 @@ This audit records the Infisical and Docker Compose secret-governance state of t
 The audit covered repository-wide secret handling and the materialized secrets for:
 
 - `services/docker-registry`
-- `services/nexus-admin`
 - `services/rsshub`
 - `services/system-monitoring`
 
@@ -20,7 +19,6 @@ Secrets were verified in these Infisical paths under project `homelab`, environm
 | Path | Secret names |
 | --- | --- |
 | `/docker-registry` | `REGISTRY_HTTP_SECRET` |
-| `/nexus-admin` | `ADMIN_PASSWORD`, `RESEND_API_KEY`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `SUPABASE_SECRET_KEY` |
 | `/rsshub` | `TWITTER_AUTH_TOKEN` |
 | `/system-monitoring` | `MIHOMO_API_TOKEN` |
 
@@ -30,11 +28,6 @@ Secrets are materialized from Infisical to Docker Compose secret source files un
 
 ```text
 /run/homelab/secrets/docker-registry/http_secret
-/run/homelab/secrets/nexus-admin/admin_password
-/run/homelab/secrets/nexus-admin/resend_api_key
-/run/homelab/secrets/nexus-admin/s3_access_key_id
-/run/homelab/secrets/nexus-admin/s3_secret_access_key
-/run/homelab/secrets/nexus-admin/supabase_secret_key
 /run/homelab/secrets/rsshub/twitter_auth_token
 /run/homelab/secrets/system-monitoring/mihomo_api_token
 ```
@@ -42,7 +35,6 @@ Secrets are materialized from Infisical to Docker Compose secret source files un
 Non-secret public env files live outside Git:
 
 ```text
-/data/homelab/lab/nexus-admin/env/public.env
 /data/homelab/lab/rsshub/env/public.env
 ```
 
@@ -57,7 +49,6 @@ Commands were run without printing secret values.
 - Pattern scan did not find committed private keys, obvious provider tokens, or inline values for the listed secret names.
 - Docker inspect showed no listed secret keys in container `Config.Env` for:
   - `lab-docker-registry`
-  - `lab-nexus-admin`
   - `lab-rsshub`
   - `lab-mihomo-exporter`
 - Docker inspect showed no repo-local `.env` mounts for those containers.
@@ -79,7 +70,6 @@ Caddy-local HTTPS smoke tests returned:
 | `https://ca.lab.skywt` | 200 |
 | `https://docker.lab.skywt/v2/` | 200 |
 | `https://secrets.lab.skywt/api/status` | 200 |
-| `https://blog-admin.lab.skywt` | 307 |
 | `https://ai-api.lab.skywt` | 200 |
 | `https://notify.lab.skywt` | 200 |
 

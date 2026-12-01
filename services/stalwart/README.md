@@ -68,11 +68,9 @@ Where a recipient is required for system notifications, it is
 | `books.lab.skywt` | `books@skywt.internal` | Calibre-Web app database |
 | `home.lab.skywt` | `home@skywt.internal` | Home Assistant SMTP config entry |
 | `alertmanager.lab.skywt` | `alertmanager@skywt.internal` | Alertmanager configuration |
-| `torrent.lab.skywt` | `torrent@skywt.internal` | qBittorrent preferences |
 | `notify.lab.skywt` | `notify@skywt.internal` | Apprise runtime configuration |
 
-Prometheus sends notifications through Alertmanager. MoviePilot itself does not
-provide an SMTP notification channel. Backrest supports email through a
+Prometheus sends notifications through Alertmanager. Backrest supports email through a
 Shoutrrr hook attached to a repository or backup plan; configure
 `backups@skywt.internal` when a plan is created.
 

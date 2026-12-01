@@ -98,14 +98,6 @@ materialize_android_scrcpy() {
   write_secret android-scrcpy /android-scrcpy VNC_PASSWORD vnc_password
 }
 
-materialize_nexus_admin() {
-  write_secret nexus-admin /nexus-admin ADMIN_PASSWORD admin_password
-  write_secret nexus-admin /nexus-admin RESEND_API_KEY resend_api_key
-  write_secret nexus-admin /nexus-admin S3_ACCESS_KEY_ID s3_access_key_id
-  write_secret nexus-admin /nexus-admin S3_SECRET_ACCESS_KEY s3_secret_access_key
-  write_secret nexus-admin /nexus-admin SUPABASE_SECRET_KEY supabase_secret_key
-}
-
 materialize_radicale() {
   # Compose implements file-backed secrets as bind mounts, so uid/gid/mode
   # overrides are ignored. The host directory remains root-only (0700), while
@@ -139,7 +131,6 @@ case "$action" in
   docker-registry) materialize_docker_registry ;;
   immich) materialize_immich ;;
   webhook) materialize_webhook ;;
-  nexus-admin) materialize_nexus_admin ;;
   radicale) materialize_radicale ;;
   radicale-todo) materialize_radicale_todo ;;
   rsshub) materialize_rsshub ;;
@@ -149,7 +140,6 @@ case "$action" in
     materialize_android_scrcpy
     materialize_docker_registry
     materialize_immich
-    materialize_nexus_admin
     materialize_radicale
     materialize_radicale_todo
     materialize_rsshub
