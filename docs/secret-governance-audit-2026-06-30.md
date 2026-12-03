@@ -70,7 +70,6 @@ Caddy-local HTTPS smoke tests returned:
 | `https://ca.lab.skywt` | 200 |
 | `https://docker.lab.skywt/v2/` | 200 |
 | `https://secrets.lab.skywt/api/status` | 200 |
-| `https://ai-api.lab.skywt` | 200 |
 | `https://notify.lab.skywt` | 200 |
 
 Redirect statuses are expected for services that send unauthenticated users to login or setup routes.

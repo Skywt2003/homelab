@@ -64,7 +64,6 @@ Where a recipient is required for system notifications, it is
 | `grafana.lab.skywt` | `grafana@skywt.internal` | Compose environment |
 | `secrets.lab.skywt` | `secrets@skywt.internal` | Infisical runtime env file |
 | `photos.lab.skywt` | `photos@skywt.internal` | Immich system configuration |
-| `ai-api.lab.skywt` | `ai-api@skywt.internal` | New API options database |
 | `books.lab.skywt` | `books@skywt.internal` | Calibre-Web app database |
 | `home.lab.skywt` | `home@skywt.internal` | Home Assistant SMTP config entry |
 | `alertmanager.lab.skywt` | `alertmanager@skywt.internal` | Alertmanager configuration |
